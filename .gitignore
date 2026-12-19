@@ -1,0 +1,12 @@
+node_modules/
+dist/
+test-results/
+playwright-report/
+.DS_Store
+*.tgz
+*.log
+.env
+.env.*
+!.env.example
+coverage/
+/gravita-ui-source.zip

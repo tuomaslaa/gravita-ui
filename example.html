@@ -1,0 +1,563 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Gravita UI – Example</title>
+    <link rel="stylesheet" href="./lib/gravita.css" />
+    <style>
+      body {
+        font: 16px system-ui;
+        background: #090810;
+        color: var(--g-text);
+        margin: 0;
+        padding: 40px 18px;
+      }
+      [data-theme='light'] body {
+        background: #f5f2ff;
+      }
+      main {
+        display: grid;
+        place-items: center;
+        gap: 40px;
+      }
+      h1 {
+        letter-spacing: -0.05em;
+      }
+      .g-multiselect,
+      .g-stepper,
+      .g-textarea,
+      .g-inbox,
+      .g-progress,
+      .g-timeline,
+      .g-password,
+      .g-rating,
+      .g-tags,
+      .g-heatmap,
+      .g-lightbox,
+      .g-crop,
+      .g-table,
+      .g-area,
+      .g-sort,
+      .g-color,
+      .g-command,
+      .g-interval,
+      .g-steps,
+      .g-date,
+      .g-dropzone,
+      .g-radios,
+      .g-field,
+      .g-checks,
+      .g-pagination,
+      .g-combobox,
+      .g-accordion,
+      .g-tabs {
+        width: min(300px, 85vw);
+      }
+      .g-tabs {
+        text-align: center;
+      }
+      .g-carousel,
+      .g-compare,
+      .g-chart {
+        max-width: min(520px, 85vw);
+      }
+      .g-pagination li {
+        display: flex;
+        justify-content: space-between;
+        padding: 8px 0;
+      }
+      .g-range {
+        width: 240px;
+      }
+    </style>
+  </head>
+  <body>
+    <main id="components">
+      <h1 id="home">Gravita UI</h1>
+      <a class="g-button g-primary" href="./live.html">Live example · Orbit Studio</a>
+      <h2 id="data">Media &amp; data</h2>
+      <section class="g-carousel" aria-label="Other worlds">
+        <figure>
+          <img src="./scenes/lyra.webp" alt="A ringed planet above a violet fjord" />
+          <figcaption>Lyra</figcaption>
+        </figure>
+        <figure hidden="">
+          <img src="./scenes/sol.webp" alt="A solar eclipse over amber dunes" />
+          <figcaption>Sol</figcaption>
+        </figure>
+        <figure hidden="">
+          <img src="./scenes/cygnus.webp" alt="A floating crystal in a glacial cavern" />
+          <figcaption>Cygnus</figcaption>
+        </figure>
+      </section>
+      <div class="g-chart" role="group" aria-label="Storage by type">
+        <div>
+          <button type="button" data-value="640" data-color="#aa82ff">Photos</button>
+          <button type="button" data-value="240" data-color="#45decf">Videos</button>
+          <button type="button" data-value="120" data-color="#ff9179">Files</button>
+        </div>
+      </div>
+      <div class="g-compare" data-before="Dusk" data-after="Night">
+        <div class="g-night">
+          <img src="./scenes/dusk.webp" alt="Blue moonlight over a mountain lake" />
+        </div>
+        <img src="./scenes/dusk.webp" alt="The same lake at sunset" />
+        <input type="range" min="0" max="100" value="48" aria-label="Compare dusk and night" />
+      </div>
+      <div
+        class="g-area"
+        aria-label="Page views"
+        data-labels="May 1,May 2,May 3,May 4,May 5,May 6,May 7,May 8,May 9,May 10,May 11,May 12,May 13,May 14"
+        data-values="840 1260 1070 1720 1610 2280 1460 1780 2640 2110 2390 2240 2890 3420"
+      ></div>
+      <div class="g-table">
+        <table aria-label="Project traffic">
+          <thead>
+            <tr>
+              <th scope="col" data-sort="text">Project</th>
+              <th scope="col" data-sort="text">Status</th>
+              <th scope="col" data-sort="number">Visits</th>
+              <th scope="col">Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><i data-orb="violet"></i>Helix</td>
+              <td><span data-state="live">Live</span></td>
+              <td data-value="3280">3,280</td>
+              <td class="g-row-actions">
+                <button
+                  type="button"
+                  class="g-row-button"
+                  data-g-row="view"
+                  aria-label="View Helix"
+                  title="View details"
+                ></button>
+                <details class="g-menu">
+                  <summary aria-label="More actions for Helix">•••</summary>
+                  <div>
+                    <button type="button" data-g-row="copy">Copy row</button>
+                    <button type="button" data-g-row="download">Download JSON</button>
+                  </div>
+                </details>
+              </td>
+            </tr>
+            <tr>
+              <td><i data-orb="amber"></i>Nova</td>
+              <td><span data-state="review">Review</span></td>
+              <td data-value="842">842</td>
+              <td class="g-row-actions">
+                <button
+                  type="button"
+                  class="g-row-button"
+                  data-g-row="view"
+                  aria-label="View Nova"
+                  title="View details"
+                ></button>
+                <details class="g-menu">
+                  <summary aria-label="More actions for Nova">•••</summary>
+                  <div>
+                    <button type="button" data-g-row="copy">Copy row</button>
+                    <button type="button" data-g-row="download">Download JSON</button>
+                  </div>
+                </details>
+              </td>
+            </tr>
+            <tr>
+              <td><i data-orb="blue"></i>Atlas</td>
+              <td><span data-state="live">Live</span></td>
+              <td data-value="12600">12,600</td>
+              <td class="g-row-actions">
+                <button
+                  type="button"
+                  class="g-row-button"
+                  data-g-row="view"
+                  aria-label="View Atlas"
+                  title="View details"
+                ></button>
+                <details class="g-menu">
+                  <summary aria-label="More actions for Atlas">•••</summary>
+                  <div>
+                    <button type="button" data-g-row="copy">Copy row</button>
+                    <button type="button" data-g-row="download">Download JSON</button>
+                  </div>
+                </details>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="g-deck g-react">
+        <button class="g-card" aria-label="Moon" aria-pressed="false"></button>
+        <button class="g-card" aria-label="Planet" aria-pressed="true"></button>
+        <button class="g-card" aria-label="Star" aria-pressed="false"></button>
+      </div>
+      <div class="g-lightbox" aria-label="Landscapes">
+        <button type="button"><img src="./scenes/cygnus.webp" alt="Cygnus" /></button>
+        <button type="button"><img src="./scenes/sol.webp" alt="Sol" /></button>
+        <button type="button"><img src="./scenes/lyra.webp" alt="Lyra" /></button>
+      </div>
+      <div class="g-crop" data-zoom="1.25">
+        <img src="./scenes/dusk.webp" alt="Lake at sunset" />
+      </div>
+      <div
+        class="g-heatmap"
+        aria-label="Daily edits"
+        data-start="2026-03-02"
+        data-values="0 1 4 2 0 0 0 3 6 2 5 0 1 0 0 2 3 7 8 2 1 3 6 2 5 4 8 0 6 3 5 9 2 0 0 2 1 8 4 7 3 1 0 2 4 6 0 0 0 3 1 0 3 4 1 0 4 7 8 5 9 2 1 6 9 3 5 9 9 0 7 4 6 8 3 1 0 3 0 1 0 3 4 0 4 2 6 1 7 5 2 1 4 6 8 5 9 1 8 2 7 5 9 6 0 3 7 4 8 3 2 5"
+      ></div>
+      <h2 id="forms">Forms &amp; inputs</h2>
+      <div class="g-field">
+        <label>Email address</label>
+        <input
+          type="email"
+          name="email"
+          required=""
+          placeholder="name@example.com"
+          autocomplete="email"
+          data-error="Enter an email address like name@example.com."
+        />
+        <small>Use your work or personal email.</small>
+      </div>
+      <div class="g-password">
+        <label>New password</label>
+        <input
+          type="password"
+          name="password"
+          autocomplete="new-password"
+          required=""
+          minlength="12"
+          placeholder="Enter a sample password"
+        />
+      </div>
+      <div
+        class="g-tags"
+        data-name="skills"
+        data-limit="5"
+        data-suggestions="Motion,Research,Branding"
+      >
+        <label>Skills</label>
+        <input type="hidden" name="skills" value="Design" />
+        <input type="hidden" name="skills" value="Prototyping" />
+        <input type="text" placeholder="Add a skill…" autocomplete="off" maxlength="32" />
+      </div>
+      <div class="g-combobox">
+        <input
+          type="text"
+          name="planet"
+          autocomplete="off"
+          aria-label="Planet"
+          placeholder="Search planets…"
+        />
+        <ul role="listbox" aria-label="Planets" hidden="">
+          <li role="option">Mercury</li>
+          <li role="option">Venus</li>
+          <li role="option">Earth</li>
+          <li role="option">Mars</li>
+          <li role="option">Jupiter</li>
+          <li role="option">Saturn</li>
+          <li role="option">Uranus</li>
+          <li role="option">Neptune</li>
+        </ul>
+      </div>
+      <div class="g-dropzone">
+        <label>
+          <input
+            type="file"
+            name="files"
+            multiple=""
+            accept=".png,.jpg,.jpeg,.webp,.pdf"
+            data-max-bytes="5242880"
+            aria-label="Choose files"
+          />
+          <span class="g-upload" aria-hidden="true"><span>↑</span></span>
+          <strong>Drop files or <span>browse</span></strong>
+          <small>PNG, JPG, WebP or PDF · 5 MB each</small>
+        </label>
+      </div>
+      <form class="g-steps" id="setup" aria-label="Workspace setup">
+        <section data-step="Name">
+          <label
+            >Workspace name
+            <input
+              name="workspace"
+              placeholder="Studio Nova"
+              required=""
+              pattern=".*\S.*"
+              maxlength="40"
+            />
+          </label>
+        </section>
+        <section data-step="Access" hidden="">
+          <label
+            >Who can join?
+            <select name="access">
+              <option>Invite only</option>
+              <option>Anyone with a link</option>
+            </select>
+          </label>
+        </section>
+        <section data-step="Review" hidden="">
+          <strong data-field="workspace"></strong>
+          <span data-field="access"></span>
+        </section>
+        <section data-complete="" hidden="">
+          <strong>Setup complete</strong>
+          <span data-field="workspace"></span>
+          <button type="reset">Start over</button>
+        </section>
+      </form>
+      <details class="g-multiselect">
+        <summary>Clients</summary>
+        <input type="search" aria-label="Filter clients" placeholder="Find a client…" />
+        <div>
+          <label class="g-check"><input type="checkbox" name="client" value="forma" />Forma</label>
+          <label class="g-check"
+            ><input type="checkbox" name="client" value="lumen" checked />Lumen</label
+          >
+          <label class="g-check"><input type="checkbox" name="client" value="north" />North</label>
+          <label class="g-check"
+            ><input type="checkbox" name="client" value="orbit" checked />Orbit</label
+          >
+        </div>
+      </details>
+      <div class="g-stepper">
+        <label>Team seats</label>
+        <input type="number" name="seats" min="1" max="20" step="1" value="3" />
+      </div>
+      <div class="g-textarea">
+        <label>Project notes</label>
+        <textarea name="notes" rows="3" maxlength="240" placeholder="Add a note…"></textarea>
+      </div>
+      <h2 id="selection">Pickers &amp; controls</h2>
+      <div class="g-date">
+        <input type="date" name="due" aria-label="Due date" data-today="" />
+      </div>
+      <div class="g-date">
+        <input
+          type="datetime-local"
+          name="appointment"
+          aria-label="Appointment"
+          data-today=""
+          data-format="medium"
+          step="900"
+        />
+      </div>
+      <div class="g-date">
+        <input
+          type="time"
+          name="start"
+          aria-label="Start time"
+          value="09:30"
+          step="300"
+          data-clock="12"
+        />
+      </div>
+      <div class="g-color" data-swatches="#a27aff #638bff #40dcca #ffa567 #ff6899">
+        <input type="color" name="accent" value="#a27aff" aria-label="Accent color" />
+      </div>
+      <fieldset class="g-radios">
+        <legend>View layout</legend>
+        <label>
+          <input type="radio" name="layout" value="list" />
+          <span class="g-layout" data-layout="list" aria-hidden="true"></span>
+          List
+        </label>
+        <label>
+          <input type="radio" name="layout" value="grid" checked="" />
+          <span class="g-layout" data-layout="grid" aria-hidden="true"></span>
+          Grid
+        </label>
+        <label>
+          <input type="radio" name="layout" value="board" />
+          <span class="g-layout" data-layout="board" aria-hidden="true"></span>
+          Board
+        </label>
+      </fieldset>
+      <fieldset class="g-checks" aria-label="Notification channels">
+        <label><input type="checkbox" data-select-all="" />All channels</label>
+        <label><input type="checkbox" name="channels" value="email" checked="" />Email</label>
+        <label
+          ><input type="checkbox" name="channels" value="push" checked="" />Push
+          notifications</label
+        >
+        <label><input type="checkbox" name="channels" value="sms" />SMS</label>
+      </fieldset>
+      <div
+        class="g-interval"
+        id="price"
+        role="group"
+        aria-label="Price range"
+        data-prefix="$"
+        data-gap="10"
+        data-bars="4 7 11 9 14 18 24 22 17 20 24 28 33 37 41 35 33 28 24 25 21 18 15 13 16 21 23 20 16 15 10 7 5 6 3 2"
+      >
+        <input
+          type="range"
+          name="low"
+          min="0"
+          max="250"
+          step="5"
+          value="45"
+          aria-label="Minimum price"
+        />
+        <input
+          type="range"
+          name="high"
+          min="0"
+          max="250"
+          step="5"
+          value="185"
+          aria-label="Maximum price"
+        />
+      </div>
+      <label class="g-react"
+        >Mass
+        <input class="g-range" type="range" min="0.5" max="2" step="0.1" value="1" />
+      </label>
+      <h2 id="navigation">Navigation &amp; layout</h2>
+      <div class="g-command">
+        <button type="button" aria-haspopup="dialog">Quick actions <kbd>⌘ K</kbd></button>
+        <div hidden="">
+          <a href="#home" data-icon="⌂">Go home</a>
+          <a href="#price" data-icon="◫">Set price range</a>
+          <a href="#setup" data-icon="≡">Start workspace setup</a>
+          <a href="./lib/gravita.css" download="" data-icon="↓">Download styles</a>
+        </div>
+      </div>
+      <details class="g-menu g-react">
+        <summary>Choose a theme</summary>
+        <div>
+          <button data-color="dark">Dark</button>
+          <button data-color="light">Light</button>
+        </div>
+      </details>
+      <div class="g-tabs">
+        <div role="tablist" aria-label="Time range">
+          <button type="button" role="tab" aria-selected="true">Day</button>
+          <button type="button" role="tab">Week</button>
+          <button type="button" role="tab">Month</button>
+        </div>
+        <div role="tabpanel"><strong>1,284</strong> views</div>
+        <div role="tabpanel" hidden=""><strong>8,612</strong> views</div>
+        <div role="tabpanel" hidden=""><strong>34,901</strong> views</div>
+      </div>
+      <div class="g-pagination" data-page-size="2" data-label="Files">
+        <ul data-items="">
+          <li>Lyra.webp <small>88 KB</small></li>
+          <li>Sol.webp <small>66 KB</small></li>
+          <li>Cygnus.webp <small>242 KB</small></li>
+          <li>Dusk.webp <small>117 KB</small></li>
+          <li>Gravita.css <small>CSS</small></li>
+          <li>Gravita.js <small>JS</small></li>
+        </ul>
+      </div>
+      <div class="g-accordion">
+        <details open="">
+          <summary>What is mass?</summary>
+          <div>More mass slows motion and deepens shadows.</div>
+        </details>
+        <details>
+          <summary>What is bounce?</summary>
+          <div>Bounce controls how far elements spring back.</div>
+        </details>
+      </div>
+      <ol class="g-sort" aria-label="Slideshow order">
+        <li data-id="lyra">
+          <img src="./scenes/lyra.webp" alt="" />
+          <span>Lyra</span>
+        </li>
+        <li data-id="sol">
+          <img src="./scenes/sol.webp" alt="" />
+          <span>Sol</span>
+        </li>
+        <li data-id="cygnus">
+          <img src="./scenes/cygnus.webp" alt="" />
+          <span>Cygnus</span>
+        </li>
+      </ol>
+      <h2 id="feedback">Actions &amp; feedback</h2>
+      <section class="g-inbox" aria-label="Notifications">
+        <button type="button" data-unread data-id="invite">
+          <span data-avatar="violet">AM</span>
+          <span>Ari invited you to Orbit</span>
+          <time>2m</time>
+        </button>
+        <button type="button" data-unread data-id="review">
+          <span data-avatar="mint">JL</span>
+          <span>Jules approved the design</span>
+          <time>8m</time>
+        </button>
+        <button type="button" data-id="note">
+          <span data-avatar="peach">SK</span>
+          <span>Sam left a comment</span>
+          <time>1h</time>
+        </button>
+      </section>
+      <section class="g-timeline" aria-label="Release history">
+        <details data-tone="mint">
+          <summary>Published <time>10:42</time></summary>
+          Version 2.4 is live on the production site.
+        </details>
+        <details data-tone="violet" open>
+          <summary>Review complete <time>10:26</time></summary>
+          All 18 checks passed. Ready to publish.
+        </details>
+        <details data-tone="blue">
+          <summary>Build created <time>10:12</time></summary>
+          Generated the preview from the main branch.
+        </details>
+      </section>
+      <div class="g-progress" data-duration="12">
+        <label>Exporting artwork</label>
+        <progress max="100" value="64"></progress>
+        <small>Orbit collection</small>
+      </div>
+      <a class="g-button g-magnet g-primary" href="#home">Back to top</a>
+      <label class="g-switch g-react"><input type="checkbox" checked="" role="switch" />Pull</label>
+      <fieldset class="g-rating">
+        <legend>How was your experience?</legend>
+        <input type="radio" name="rating" value="1" aria-label="1 star" />
+        <input type="radio" name="rating" value="2" aria-label="2 stars" />
+        <input type="radio" name="rating" value="3" aria-label="3 stars" />
+        <input type="radio" name="rating" value="4" aria-label="4 stars" checked="" />
+        <input type="radio" name="rating" value="5" aria-label="5 stars" />
+      </fieldset>
+      <button class="g-button g-magnet g-primary g-react" data-g-open="gravita">Open modal</button>
+      <dialog id="gravita" class="g-dialog" aria-label="Gravita field">
+        <h2>Gravita field</h2>
+        <p>Nearby elements move aside.</p>
+        <form method="dialog"><button class="g-button">Close</button></form>
+      </dialog>
+      <button type="button" class="g-button" data-g-toast="Your changes have been saved.">
+        Show notification
+      </button>
+      <div>
+        Storage
+        <span class="g-tooltip">
+          <button type="button" class="g-info" aria-label="Storage details">i</button>
+          <span role="tooltip">6.8 GB of 10 GB used</span>
+        </span>
+      </div>
+    </main>
+    <script type="module">
+      import { initGravita } from './lib/gravita.js'
+      const gravita = initGravita()
+      const root = document.documentElement
+      document.querySelector('.g-range').oninput = (e) => {
+        root.style.setProperty('--g-mass', e.target.value)
+        gravita.refresh()
+      }
+      document.querySelector('.g-switch input').onchange = (e) => {
+        root.style.setProperty('--g-pull', e.target.checked ? 1 : 0)
+        gravita.refresh()
+      }
+      document.querySelectorAll('.g-menu [data-color]').forEach((button) => {
+        button.onclick = () => {
+          root.dataset.theme = button.dataset.color
+        }
+      })
+    </script>
+  </body>
+</html>
