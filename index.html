@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="author" content="Tuomas Laatikainen" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Explore Gravita UI, a CSS component library with magnetic buttons, elastic menus, and physics-based interactions."
+    />
+    <link rel="icon" href="./gravita.svg" />
+    <title>Gravita UI — Design in motion.</title>
+    <script>
+      try {
+        if (localStorage.getItem('gravita-theme') === 'light')
+          document.documentElement.dataset.theme = 'light'
+      } catch {}
+    </script>
+    <script type="module" crossorigin src="./assets/index-CcZhemyq.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/gravita-DEm0SkzR.js">
+    <link rel="stylesheet" crossorigin href="./assets/gravita-21Ew1iYt.css">
+    <link rel="stylesheet" crossorigin href="./assets/index-CJh3u3_Q.css">
+  </head>
+  <body>
+    <a class="skip" href="#components">Skip to components</a>
+    <header>
+      <div class="wrap bar">
+        <a class="brand" href="#home"
+          ><img src="./gravita.svg" width="38" height="38" alt="" />Gravita UI</a
+        >
+        <nav id="nav" aria-label="Main navigation">
+          <a href="#home">Home</a>
+          <a href="#components">Components</a>
+          <a href="./live.html">Live example</a>
+          <a href="#documentation">Documentation</a>
+        </nav>
+        <div class="tools">
+          <button class="icon" id="theme" aria-label="Switch theme">
+            <i data-lucide="sun"></i>
+          </button>
+          <a class="g-button download" href="./gravita-ui.zip" download
+            ><i data-lucide="download"></i>Download library</a
+          >
+          <button
+            class="icon"
+            id="nav-toggle"
+            aria-label="Menu"
+            aria-expanded="false"
+            aria-controls="nav"
+          >
+            <i data-lucide="menu"></i>
+          </button>
+        </div>
+      </div>
+    </header>
+    <main id="home">
+      <section class="hero">
+        <div class="space">
+          <canvas id="sky" aria-hidden="true"></canvas>
+          <canvas id="field" aria-hidden="true"></canvas>
+          <button
+            id="orb"
+            aria-label="Gravita orb. Drag it or use the arrow keys, then release."
+            title="Drag and release"
+          ></button>
+        </div>
+        <div class="wrap hero-inner">
+          <div class="hero-copy g-react">
+            <div class="eyebrow"><span></span>Gravita UI <b>v1.0.0</b></div>
+            <h1>Design<br />in <em>motion.</em></h1>
+            <p>A CSS component library that gives your interface mass, pull, and bounce.</p>
+            <div class="actions">
+              <a class="g-button g-primary g-magnet" href="#components"
+                >Explore components<i data-lucide="arrow-down"></i
+              ></a>
+              <a class="g-button g-magnet" href="#documentation"
+                ><i data-lucide="code-xml"></i>Quick start</a
+              >
+            </div>
+          </div>
+          <div class="controls">
+            <button id="pause" class="round" aria-label="Pause animation"></button>
+            <button id="settings" aria-expanded="false" aria-controls="physics">
+              <i data-lucide="sliders-horizontal"></i>Physics
+            </button>
+            <section id="physics" aria-label="Physics settings" hidden>
+              <div class="row">
+                <strong>Physics</strong
+                ><button class="icon" aria-label="Close settings"><i data-lucide="x"></i></button>
+              </div>
+              <div id="sliders"></div>
+              <button id="reset"><i data-lucide="rotate-ccw"></i>Reset to defaults</button>
+            </section>
+          </div>
+        </div>
+      </section>
+      <section class="wrap components" id="components" tabindex="-1">
+        <div class="row section-head">
+          <h2>Components</h2>
+          <div class="tabs" role="group" aria-label="Component view">
+            <button aria-pressed="true" id="preview"><i data-lucide="eye"></i>Preview</button>
+            <button aria-pressed="false" id="code"><i data-lucide="code-xml"></i>Code</button>
+          </div>
+        </div>
+        <div class="catalog-tools">
+          <div class="topics" role="navigation" aria-label="Component categories"></div>
+          <label class="catalog-search">
+            <i data-lucide="search"></i>
+            <input
+              id="find-component"
+              type="search"
+              aria-label="Search components"
+              placeholder="Search components"
+              autocomplete="off"
+            />
+          </label>
+        </div>
+        <div class="catalog-status" role="status"></div>
+        <div id="gallery"></div>
+        <div class="catalog-empty" hidden>
+          <p>No matching components</p>
+          <a href="#components">Show all components</a>
+        </div>
+      </section>
+    </main>
+    <main class="wrap docs" id="documentation" tabindex="-1" hidden></main>
+    <footer>
+      <div class="wrap row">
+        <a class="brand" href="#home"
+          ><img src="./gravita.svg" width="28" height="28" alt="" />Gravita UI</a
+        ><a href="https://github.com/tuomaslaa/gravita-ui"
+          >GitHub <i data-lucide="arrow-up-right"></i
+        ></a>
+      </div>
+    </footer>
+    <dialog class="g-dialog detail" id="detail"></dialog>
+  </body>
+</html>
